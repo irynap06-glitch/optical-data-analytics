@@ -25,4 +25,36 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+// Optical data datasets
+export const datasets = mysqlTable("datasets", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  fileName: varchar("fileName", { length: 255 }).notNull(),
+  fileUrl: text("fileUrl").notNull(),
+  fileKey: varchar("fileKey", { length: 512 }).notNull(),
+  rowCount: int("rowCount").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Dataset = typeof datasets.$inferSelect;
+export type InsertDataset = typeof datasets.$inferInsert;
+
+// Optical data records
+export const opticalData = mysqlTable("opticalData", {
+  id: int("id").autoincrement().primaryKey(),
+  datasetId: int("datasetId").notNull(),
+  wavelength: varchar("wavelength", { length: 50 }),
+  intensity: varchar("intensity", { length: 50 }),
+  transmittance: varchar("transmittance", { length: 50 }),
+  reflectance: varchar("reflectance", { length: 50 }),
+  absorbance: varchar("absorbance", { length: 50 }),
+  timestamp: varchar("timestamp", { length: 100 }),
+  metadata: text("metadata"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type OpticalData = typeof opticalData.$inferSelect;
+export type InsertOpticalData = typeof opticalData.$inferInsert;
